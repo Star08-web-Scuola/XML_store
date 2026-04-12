@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce</title>
+    <link rel="stylesheet" href="https://star08-web.pages.dev/css/pico/pico.min.css">
+</head>
+
+<body>
+    <main class="container">
+        <nav>
+            <ul>
+                <li><strong id="ID_name">Anon</strong></li>
+            </ul>
+            <ul>
+                <li><a href="/cart.html" id="ID_cart" style="display: none;">Carrello</a></li>
+                <li><a href="/identity.html" role="button" id="ID_Lobtn">Login</a></li>
+            </ul>
+        </nav>
+        <section id="itms"></section>
+        <br>
+        <br>
+        <section class="uploadItems">
+            <h3>
+                Carica prodotti da CSV
+            </h3>
+            <input type="file" name="items" id="itemsFile" accept=".csv">
+            <br>
+            <div class="grid">
+                <div>
+                    <button id="loadItems">
+                        Carica prodotti
+                    </button>
+                </div>
+                <div>
+                    <button id="deleteItems"
+                        style="--background-color: rgb(158, 21, 21); --border-color: rgb(158, 21, 21);">
+                        Cancella prodotti caricati in precedenza
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="store.js"></script>
+    <script src="IDManager.js"></script>
+</body>
+
+</html>

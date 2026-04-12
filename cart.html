@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrello</title>
+    <link rel="stylesheet" href="https://star08-web.pages.dev/css/pico/pico.min.css">
+</head>
+
+<body>
+    <main class="container">
+        <nav>
+            <ul>
+                <li><strong id="ID_name">Anon</strong></li>
+            </ul>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/identity.html" role="button" id="ID_Lobtn">Login</a></li>
+            </ul>
+        </nav>
+        <br>
+        <h2>Total: <span id="cartPrice">0</span>€</h2>
+        <section id="cartP"></section>
+        <button id="buyCart">Procedi all'acquisto</button>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.4.1/jspdf.debug.js" integrity="sha384-THVO/sM0mFD9h7dfSndI6TS0PgAGavwKvB5hAxRRvc0o9cPLohB0wb/PTA7LdUHs" crossorigin="anonymous"></script>
+    <script src="IDManager.js"></script>
+    <script src="cart.js"></script>
+    <script src="receipt.js"></script>
+</body>
+
+</html>
