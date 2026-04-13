@@ -26,6 +26,6 @@ buyBtn.addEventListener("click", () => {
         receipt.text(receiptText, 20, 20);
         receipt.save(`Receipt_${getUserName()}`)
         eraseCart();
-        window.location.replace("/");
+        window.location.replace("./index.html");
     }
 })

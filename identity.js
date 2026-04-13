@@ -17,10 +17,10 @@ ID_loginBtn.addEventListener("click", () => {
     localStorage.setItem("logindata", JSON.stringify({
         name: ID_name.value
     }))
-    window.location.replace("/");
+    window.location.replace("./index.html");
 })
 
 ID_logoutBtn.addEventListener("click", () => {
     localStorage.removeItem("logindata");
-    window.location.replace("/")
+    window.location.replace("./index.html")
 })

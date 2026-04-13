@@ -64,7 +64,7 @@ function loadItems() {
             <p>Modello: ${items[j][1]}</p>
             <p>Potenza: ${items[j][2]}cv</p>
             <p>Prezzo: ${items[j][3]}€</p>
-            <a href="/details.html?id=${j}" role="button">Compra</a>
+            <a href="./details.html?id=${j}" role="button">Compra</a>
         </article>
         `;
         

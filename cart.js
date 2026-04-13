@@ -19,7 +19,7 @@ function addToCart(id) {
     }
     cart.push(prod);
     localStorage.setItem("cart", JSON.stringify(cart));
-    window.location.href = "/"
+    window.location.href = "./index.html"
 }
 
 function removeFromCart(id) {
