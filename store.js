@@ -12,7 +12,7 @@ function appendItems(newItems) {
 
 function loadFromXml() {
     const xhr = new XMLHttpRequest();
-    xhr.open("GET", "/nonfood.xml", true);
+    xhr.open("GET", "./nonfood.xml", true);
 
     xhr.onload = function () {
         if (xhr.status >= 200 && xhr.status < 300) {
@@ -42,7 +42,7 @@ function loadFromXml() {
 
 function loadFromJson() {
     const xhr = new XMLHttpRequest();
-    xhr.open("GET", "/food.json", true);
+    xhr.open("GET", "./food.json", true);
     xhr.responseType = "json";
 
     xhr.onload = function () {
