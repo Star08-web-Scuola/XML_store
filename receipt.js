@@ -12,8 +12,8 @@ buyBtn.addEventListener("click", () => {
     if (cart && cart.length > 0) {
         const receipt = new jsPDF();
         const receiptText = [
-            "Negozio CSV - Ricevuta",
-            `Cliente: ${getUserName()}`,
+            "Negozio XML - Ricevuta",
+            `Cliente: ${getUserName()} - ${getUserEmail()}`,
             `Data: ${new Date().toString().substring(0, 15)}`,
         ];
 
@@ -23,7 +23,7 @@ buyBtn.addEventListener("click", () => {
         receiptText.push("Totale: " + document.getElementById("cartPrice").textContent + " EUR");
         const text = receiptText.join("\n");
         console.log(text);
-        receipt.text(receiptText, 20, 20);
+        receipt.text(receiptText, 30, 30);
         receipt.save(`Receipt_${getUserName()}`)
         eraseCart();
         window.location.replace("./index.html");

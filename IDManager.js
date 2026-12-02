@@ -17,6 +17,10 @@ function getUserName() {
     return data.name || "Anon";
 }
 
+function getUserEmail() {
+  return data.email || "anon@example.com"
+}
+
 function loggedIn() {
     if (data) {
         return true

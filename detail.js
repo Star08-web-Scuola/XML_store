@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log(id);
     mm.textContent = `${items[id][0]} ${items[id][1]}`;
     pr.textContent = `${items[id][3]}€`;
-    po.textContent = `${items[id][2]}cv`;
+    po.textContent = `${items[id][2]}`;
 });
 
 addToCartBtn.addEventListener("click", () => {
@@ -20,4 +20,3 @@ addToCartBtn.addEventListener("click", () => {
         alert("Prima fai il login");
     }
 });
-
