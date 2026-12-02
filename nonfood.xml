@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prodotti>
+    <item>
+        <produttore>Bialetti</produttore>
+        <nome>Moka Express 6 Tazze</nome>
+        <categoria>Casa e Cucina</categoria>
+        <prezzo>34.90</prezzo>
+    </item>
+    <item>
+        <produttore>Philips</produttore>
+        <nome>Bollitore Elettrico 1.7L</nome>
+        <categoria>Elettrodomestici</categoria>
+        <prezzo>49.99</prezzo>
+    </item>
+    <item>
+        <produttore>Moleskine</produttore>
+        <nome>Taccuino Classico A5 a Righe</nome>
+        <categoria>Cancelleria</categoria>
+        <prezzo>21.50</prezzo>
+    </item>
+    <item>
+        <produttore>Fiskars</produttore>
+        <nome>Forbici Universali 21 cm</nome>
+        <categoria>Fai da Te</categoria>
+        <prezzo>16.90</prezzo>
+    </item>
+    <item>
+        <produttore>Nivea</produttore>
+        <nome>Crema Idratante Corpo 400 ml</nome>
+        <categoria>Cura della Persona</categoria>
+        <prezzo>7.80</prezzo>
+    </item>
+    <item>
+        <produttore>Guzzini</produttore>
+        <nome>Set 3 Contenitori Ermetici</nome>
+        <categoria>Dispensa</categoria>
+        <prezzo>24.00</prezzo>
+    </item>
+</prodotti>

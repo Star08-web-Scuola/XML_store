@@ -23,7 +23,7 @@ buyBtn.addEventListener("click", () => {
         receiptText.push("Totale: " + document.getElementById("cartPrice").textContent + " EUR");
         const text = receiptText.join("\n");
         console.log(text);
-        receipt.text(receiptText, 30, 30);
+        receipt.text(receiptText, 15, 30);
         receipt.save(`Receipt_${getUserName()}`)
         eraseCart();
         window.location.replace("./index.html");

@@ -1,0 +1,38 @@
+[
+    {
+        "produttore": "De Cecco",
+        "nome": "Spaghetti n. 12 500 g",
+        "categoria": "Pasta Secca",
+        "prezzo": "1.65"
+    },
+    {
+        "produttore": "Mutti",
+        "nome": "Polpa di Pomodoro a Pezzettoni 3x400 g",
+        "categoria": "Conserve",
+        "prezzo": "3.40"
+    },
+    {
+        "produttore": "Farchioni",
+        "nome": "Olio Extravergine di Oliva 100% Italiano 750 ml",
+        "categoria": "Oli e Condimenti",
+        "prezzo": "11.90"
+    },
+    {
+        "produttore": "Loacker",
+        "nome": "Wafer Quadratini Nocciola 125 g",
+        "categoria": "Dolciumi e Snack",
+        "prezzo": "1.85"
+    },
+    {
+        "produttore": "Lavazza",
+        "nome": "Caffè Qualità Rossa Macinato 2x250 g",
+        "categoria": "Caffè",
+        "prezzo": "6.70"
+    },
+    {
+        "produttore": "Riso Scotti",
+        "nome": "Riso Carnaroli Classico 1 kg",
+        "categoria": "Riso e Cereali",
+        "prezzo": "4.20"
+    }
+]

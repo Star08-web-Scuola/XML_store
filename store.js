@@ -1,5 +1,3 @@
-const nfItemsFile = document.getElementById("NFitemsFile");
-const fItemsFile = document.getElementById("FitemsFile");
 const LoadItemsBTN = document.getElementById("loadItems");
 const deleteItemsBTN = document.getElementById("deleteItems");
 const itms = document.getElementById("itms");
@@ -12,66 +10,85 @@ function appendItems(newItems) {
     window.location.reload();
 }
 
-function loadFromXml(fileInput) {
-    if (!fileInput || fileInput.files.length === 0) {
-        alert("File nonfood.xml assente, i prodotti nonfood non verranno caricati");
-        return;
-    }
+function loadFromXml() {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", "/nonfood.xml", true);
 
-    const fr = new FileReader();
-    fr.onload = function (e) {
-        const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(e.target.result, "application/xml");
+    xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) {
+            const xmlDoc = xhr.responseXML;
 
-        if (xmlDoc.querySelector("parsererror")) {
-            alert("File XML non valido");
-            return;
+            if (!xmlDoc || xmlDoc.querySelector("parsererror")) {
+                alert("File XML non valido");
+                return;
+            }
+
+            const items = Array.from(xmlDoc.querySelectorAll("item")).map((node) =>
+                Array.from(node.children).map((child) => child.textContent.trim())
+            );
+
+            appendItems(items);
+        } else {
+            alert("File nonfood.xml assente o non raggiungibile, i prodotti nonfood non verranno caricati");
         }
-
-        const items = Array.from(xmlDoc.querySelectorAll("item")).map((node) =>
-            Array.from(node.children).map((child) => child.textContent.trim())
-        );
-
-        appendItems(items);
     };
-    fr.readAsText(fileInput.files[0]);
+
+    xhr.onerror = function () {
+        alert("File nonfood.xml assente, i prodotti nonfood non verranno caricati");
+    };
+
+    xhr.send();
 }
 
-function loadFromJson(fileInput) {
-    if (!fileInput || fileInput.files.length === 0) {
-        alert("File food.json assente, i prodotti nonfood non verranno caricati");
-        return;
-    }
+function loadFromJson() {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", "/food.json", true);
+    xhr.responseType = "json";
 
-    const fr = new FileReader();
-    fr.onload = function (e) {
-        let data;
-        try {
-            data = JSON.parse(e.target.result);
-        } catch {
-            alert("File JSON non valido");
-            return;
+    xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) {
+            let data = xhr.response;
+            if (typeof data === "string") {
+                try {
+                    data = JSON.parse(data);
+                } catch {
+                    alert("File JSON non valido");
+                    return;
+                }
+            }
+
+            if (!data) {
+                alert("File JSON non valido");
+                return;
+            }
+
+            const list = Array.isArray(data) ? data : (data.items || []);
+            const items = list.map((entry) => {
+                if (Array.isArray(entry)) return entry;
+                return [
+                    entry.produttore ?? "",
+                    entry.nome ?? "",
+                    entry.categoria ?? "",
+                    entry.prezzo ?? ""
+                ];
+            });
+
+            appendItems(items);
+        } else {
+            alert("File food.json assente o non raggiungibile, i prodotti food non verranno caricati");
         }
-
-        const list = Array.isArray(data) ? data : (data.items || []);
-        const items = list.map((entry) => {
-            if (Array.isArray(entry)) return entry;
-            return [
-                entry.produttore ?? "",
-                entry.nome ?? "",
-                entry.categoria ?? "",
-                entry.prezzo ?? ""
-            ];
-        });
-
-        appendItems(items);
     };
-    fr.readAsText(fileInput.files[0]);
+
+    xhr.onerror = function () {
+        alert("File food.json assente, i prodotti food non verranno caricati");
+    };
+
+    xhr.send();
 }
 
 LoadItemsBTN.addEventListener("click", () => {
-  loadFromXml(nfItemsFile);
-  loadFromJson(fItemsFile);
+  loadFromXml();
+  loadFromJson();
 })
 
 deleteItemsBTN.addEventListener("click", () => {
